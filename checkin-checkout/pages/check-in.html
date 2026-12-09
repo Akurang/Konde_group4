@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check in – StudySpot</title>
+  <link rel="stylesheet" href="../assets/css/checkin.css">
+</head>
+<body class="ss-page">
+  <header class="ss-topbar">
+    <a class="ss-brand" href="my-checkins.html"><span class="ss-brand-mark" aria-hidden="true"></span>StudySpot</a>
+    <nav class="ss-nav" aria-label="Main">
+      <a href="check-in.html" aria-current="page">Check in</a>
+      <a href="my-checkins.html">My check-ins</a>
+    </nav>
+  </header>
+
+  <main class="ss-main" style="max-width: 560px">
+    <p class="ss-eyebrow">Check in</p>
+    <h1 class="ss-title">Your study session</h1>
+    <p class="ss-subtitle">Check in when you arrive and out when you leave, so everyone sees which rooms have space.</p>
+    <div id="checkin-alert" class="ss-alert" role="status" hidden></div>
+    <div id="checkin-root">Loading…</div>
+  </main>
+
+  <script src="../assets/js/checkin-common.js"></script>
+  <script src="../assets/js/check-in.js"></script>
+</body>
+</html>
