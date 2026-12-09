@@ -1,0 +1,217 @@
+/* =====================================================================
+   StudySpot - Reviews, Ratings & Recommendations styles
+   Colours follow the Figma draft. Change the variables below when the
+   team settles the final colour scheme - everything else uses them.
+   ===================================================================== */
+:root {
+  --ss-primary: #a8363d;        /* buttons, headings, accents */
+  --ss-primary-dark: #8c2b31;
+  --ss-primary-soft: #f6e7e7;
+  --ss-sand: #efe6d2;           /* photo placeholders, side panels */
+  --ss-bg: #f6f5f2;             /* page background */
+  --ss-surface: #ffffff;        /* cards */
+  --ss-text: #1d1d1f;
+  --ss-muted: #6b6b70;
+  --ss-border: #e4e1da;
+  --ss-star: #c8962c;
+  --ss-success: #2f7a4b;
+  --ss-radius: 12px;
+  --ss-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body.ss-page {
+  margin: 0;
+  font-family: var(--ss-font);
+  background: var(--ss-bg);
+  color: var(--ss-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- top bar ---------- */
+.ss-topbar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 14px 32px;
+  background: var(--ss-surface);
+  border-bottom: 1px solid var(--ss-border);
+}
+.ss-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ss-primary);
+  text-decoration: none;
+}
+.ss-brand-mark {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: var(--ss-primary);
+  display: grid; place-items: center;
+}
+.ss-brand-mark::before {
+  content: "";
+  width: 12px; height: 14px;
+  border: 2px solid #fff;
+  border-radius: 2px;
+}
+.ss-nav { display: flex; gap: 22px; }
+.ss-nav a {
+  color: var(--ss-text);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.ss-nav a[aria-current="page"] { color: var(--ss-primary); border-color: var(--ss-primary); }
+
+/* ---------- layout ---------- */
+.ss-main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+.ss-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ss-primary);
+}
+.ss-title { margin: 0 0 4px; font-size: 30px; line-height: 1.2; }
+.ss-subtitle { margin: 0 0 28px; color: var(--ss-muted); }
+.ss-back { display: inline-block; margin-bottom: 16px; color: var(--ss-primary); font-size: 14px; text-decoration: none; }
+
+.ss-card {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  padding: 22px 24px;
+}
+.ss-card + .ss-card { margin-top: 16px; }
+.ss-card-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  color: var(--ss-primary);
+}
+
+/* ---------- buttons & inputs ---------- */
+.ss-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--ss-primary);
+  background: var(--ss-primary);
+  color: #fff;
+  font: 600 14px var(--ss-font);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ss-btn:hover { background: var(--ss-primary-dark); }
+.ss-btn:disabled { opacity: .55; cursor: not-allowed; }
+.ss-btn--ghost { background: var(--ss-surface); color: var(--ss-primary); }
+.ss-btn--ghost:hover { background: var(--ss-primary-soft); }
+.ss-btn--small { padding: 6px 12px; font-size: 13px; }
+.ss-btn:focus-visible, .ss-input:focus-visible, .ss-star-btn:focus-visible {
+  outline: 3px solid rgba(168, 54, 61, .35);
+  outline-offset: 2px;
+}
+
+.ss-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+.ss-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--ss-border);
+  border-radius: 8px;
+  font: 15px var(--ss-font);
+  color: var(--ss-text);
+  background: var(--ss-surface);
+  resize: vertical;
+}
+.ss-hint { font-size: 13px; color: var(--ss-muted); margin-top: 6px; }
+
+.ss-alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  background: var(--ss-primary-soft);
+  color: var(--ss-primary-dark);
+}
+.ss-alert--ok { background: #e6f2ea; color: var(--ss-success); }
+
+/* ---------- stars ---------- */
+.ss-stars { display: inline-flex; gap: 2px; color: var(--ss-star); letter-spacing: 1px; }
+.ss-stars .is-empty { color: #d9d4c8; }
+
+.ss-star-picker { display: flex; gap: 6px; }
+.ss-star-btn {
+  border: none; background: none; padding: 2px;
+  font-size: 34px; line-height: 1;
+  color: #d9d4c8;
+  cursor: pointer;
+}
+.ss-star-btn.is-on { color: var(--ss-star); }
+.ss-star-caption { margin-left: 10px; align-self: center; font-weight: 600; color: var(--ss-muted); }
+
+/* ---------- room reviews widget ("What students are saying") ---------- */
+.ss-reviews-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.ss-summary { display: flex; gap: 28px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+.ss-summary-score { font-size: 40px; font-weight: 700; line-height: 1; color: var(--ss-primary); }
+.ss-summary-meta { font-size: 13px; color: var(--ss-muted); margin-top: 4px; }
+.ss-bars { flex: 1; min-width: 200px; display: grid; gap: 4px; }
+.ss-bar-row { display: grid; grid-template-columns: 22px 1fr 28px; gap: 8px; align-items: center; font-size: 12px; color: var(--ss-muted); }
+.ss-bar { height: 6px; border-radius: 3px; background: #eeeae2; overflow: hidden; }
+.ss-bar > span { display: block; height: 100%; background: var(--ss-primary); }
+
+.ss-review { padding: 14px 0; border-top: 1px solid var(--ss-border); }
+.ss-review-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.ss-review-author { color: var(--ss-primary); font-weight: 600; }
+.ss-review-date { color: var(--ss-muted); white-space: nowrap; }
+.ss-review-text { margin: 6px 0 0; }
+.ss-badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e6f2ea; color: var(--ss-success);
+  margin-left: 6px;
+}
+.ss-badge--type { background: var(--ss-sand); color: var(--ss-text); }
+.ss-empty { color: var(--ss-muted); padding: 12px 0; }
+
+/* ---------- my reviews ---------- */
+.ss-my-review-actions { display: flex; gap: 8px; margin-top: 12px; }
+.ss-room-line { font-size: 13px; color: var(--ss-muted); }
+
+/* ---------- recommendations ---------- */
+.ss-rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.ss-rec-grid .ss-card + .ss-card { margin-top: 0; }
+.ss-rec-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.ss-rec-photo {
+  height: 120px;
+  background: var(--ss-sand) center/cover no-repeat;
+  display: grid; place-items: center;
+  font-size: 12px; color: var(--ss-muted);
+  position: relative;
+}
+.ss-rec-match {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--ss-surface);
+  color: var(--ss-primary);
+  font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+}
+.ss-rec-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ss-rec-name { margin: 0; font-size: 16px; color: var(--ss-primary); }
+.ss-rec-reasons { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ss-text); }
+.ss-rec-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; }
+
+@media (max-width: 640px) {
+  .ss-topbar { padding: 12px 16px; gap: 16px; flex-wrap: wrap; }
+  .ss-main { padding: 24px 16px 48px; }
+  .ss-title { font-size: 24px; }
+  .ss-reviews-head { flex-direction: column; gap: 0; margin-bottom: 16px; }
+}

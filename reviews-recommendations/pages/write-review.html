@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write a review – StudySpot</title>
+  <link rel="stylesheet" href="../assets/css/reviews.css">
+</head>
+<body class="ss-page">
+  <header class="ss-topbar">
+    <a class="ss-brand" href="recommendations.html"><span class="ss-brand-mark" aria-hidden="true"></span>StudySpot</a>
+    <nav class="ss-nav" aria-label="Main">
+      <a href="recommendations.html">Recommended</a>
+      <a href="my-reviews.html">My reviews</a>
+    </nav>
+  </header>
+
+  <main class="ss-main" style="max-width: 680px">
+    <a id="back-link" class="ss-back" href="recommendations.html">← Back to room</a>
+    <p class="ss-eyebrow">Rate your study session</p>
+    <h1 class="ss-title">How was <span id="room-name">this room</span>?</h1>
+    <p class="ss-subtitle">Your review helps other students find the right place to focus.</p>
+
+    <div id="review-alert" class="ss-alert" role="status" hidden></div>
+
+    <form id="review-form" class="ss-card" novalidate>
+      <span class="ss-label" id="rating-label">Your rating</span>
+      <div id="star-picker" class="ss-star-picker" role="group" aria-labelledby="rating-label">
+        <span id="star-caption" class="ss-star-caption">Tap a star</span>
+      </div>
+
+      <div style="margin-top: 22px">
+        <label class="ss-label" for="review-comment">Your review <span style="font-weight:400;color:var(--ss-muted)">(optional)</span></label>
+        <textarea id="review-comment" class="ss-input" rows="5" maxlength="1000"
+          placeholder="What was the Wi‑Fi, lighting, noise and temperature like?"></textarea>
+        <div class="ss-hint" id="comment-count">0 / 1000</div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+        <button id="review-submit" type="submit" class="ss-btn">Post review</button>
+        <button id="review-delete" type="button" class="ss-btn ss-btn--ghost" hidden>Delete review</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="../assets/js/reviews-common.js"></script>
+  <script src="../assets/js/write-review.js"></script>
+</body>
+</html>
