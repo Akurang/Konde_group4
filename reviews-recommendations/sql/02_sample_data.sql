@@ -1,26 +1,27 @@
 -- =====================================================================
 -- DEVELOPMENT SAMPLE DATA (rooms taken from the Figma dashboard).
--- Safe to skip in production. Run after 00_ and 01_ files.
+-- Safe to skip in production. Shared rows (users, rooms) use INSERT IGNORE,
+-- so this file and the other modules' sample files can all be run. Run after 00_ and 01_ files.
 -- All sample users have the password "password123".
 -- =====================================================================
 USE studyspot;
 
-INSERT INTO users (id, student_id, full_name, password_hash) VALUES
+INSERT IGNORE INTO users (id, student_id, full_name, password_hash) VALUES
  (1, '10001', 'Alex Mensah',   '$2y$10$veQXzCrKJT1.vzFTXtj7AeDhl5ZP32AkVLETJAZY/pf6J0C6sjmNS'),
  (2, '10002', 'Maya Kumi',     '$2y$10$veQXzCrKJT1.vzFTXtj7AeDhl5ZP32AkVLETJAZY/pf6J0C6sjmNS'),
  (3, '10003', 'Daniel Ofori',  '$2y$10$veQXzCrKJT1.vzFTXtj7AeDhl5ZP32AkVLETJAZY/pf6J0C6sjmNS'),
  (4, '10004', 'Esi Boateng',   '$2y$10$veQXzCrKJT1.vzFTXtj7AeDhl5ZP32AkVLETJAZY/pf6J0C6sjmNS');
 
-INSERT INTO user_preferences (user_id, temperature, room_type, study_time, needs_step_free) VALUES
+INSERT IGNORE INTO user_preferences (user_id, temperature, room_type, study_time, needs_step_free) VALUES
  (1, 'comfortable', 'quiet', 'afternoon', 1),
  (2, 'cool',        'group', 'evening',   0);
 
-INSERT INTO rooms (id, name, building, floor, room_type, capacity, current_occupancy, temperature,
+INSERT IGNORE INTO rooms (id, name, building, floor, room_type, capacity, current_occupancy, temperature,
                    is_step_free, has_elevator, has_adjustable_desk, is_low_sensory) VALUES
  (1, 'The Reading Nook',    'Central Library',  'Floor 2', 'quiet', 20, 12, 'comfortable', 1, 1, 0, 1),
  (2, 'Cedar Collaboration', 'Innovation Hall',  'Floor 1', 'group',  6,  0, 'cool',        1, 0, 1, 0),
  (3, 'Window Seat Studio',  'Arts Building',    'Floor 1', 'quiet', 12,  4, 'warm',        0, 0, 0, 1),
- (4, 'The Commons',         'Student Center',   'Floor 1', 'group', 20, 20, 'comfortable', 1, 1, 0, 0),
+ (4, 'The Commons',         'Student Center',   'Floor 1', 'group',  2,  2, 'comfortable', 1, 1, 0, 0),
  (5, 'Maple Focus Room',    'Science Hall',     'Floor 1', 'quiet',  8,  0, 'cool',        1, 0, 1, 1),
  (6, 'Think Tank 04',       'Innovation Hall',  'Floor 1', 'group', 10,  6, 'comfortable', 1, 1, 0, 0);
 

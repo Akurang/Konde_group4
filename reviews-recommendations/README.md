@@ -44,6 +44,8 @@ reviews-recommendations/
    `'dev_user_id' => ...` setting with `'dev_user_id' => 1,`. **Set it back to `null` before the final merge.**
 4. Open `http://localhost/<repo-folder>/reviews-recommendations/pages/recommendations.html`.
 
+Person 3's check-in module uses the same `users`, `rooms` and `checkins` tables. Both modules' SQL files can be run in any order, into the same database.
+
 Default DB login is `root` with an empty password on `127.0.0.1`, database `studyspot`. Change it in `config/config.php` or with the environment variables `STUDYSPOT_DB_HOST`, `STUDYSPOT_DB_PORT`, `STUDYSPOT_DB_NAME`, `STUDYSPOT_DB_USER`, `STUDYSPOT_DB_PASS`.
 
 ## API

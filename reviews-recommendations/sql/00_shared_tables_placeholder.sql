@@ -56,14 +56,25 @@ CREATE TABLE IF NOT EXISTS rooms (
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- checkins: an EXACT copy of Person 3's table (checkin-checkout/sql/01_checkin_schema.sql).
+-- Identical on purpose, so it doesn't matter which module's SQL runs first.
 CREATE TABLE IF NOT EXISTS checkins (
     id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id        INT UNSIGNED NOT NULL,
     room_id        INT UNSIGNED NOT NULL,
+    method         ENUM('qr','code','location') NOT NULL DEFAULT 'qr',
     checked_in_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    checked_out_at TIMESTAMP NULL,
+    checked_out_at TIMESTAMP NULL DEFAULT NULL,
+    -- 1 when the system closed a visit the student forgot to check out of
+    auto_closed    TINYINT(1) NOT NULL DEFAULT 0,
+    -- Equals user_id while the visit is open, NULL once closed. The UNIQUE
+    -- key on it means the database itself refuses a second open visit for
+    -- the same student, even if two check-ins arrive at the same moment.
+    open_user_id   INT UNSIGNED AS (IF(checked_out_at IS NULL, user_id, NULL)) STORED,
     PRIMARY KEY (id),
+    UNIQUE KEY uq_one_open_visit (open_user_id),
     KEY idx_checkin_user_room (user_id, room_id),
+    KEY idx_checkin_room_open (room_id, checked_out_at),
     CONSTRAINT fk_checkin_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     CONSTRAINT fk_checkin_room FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
