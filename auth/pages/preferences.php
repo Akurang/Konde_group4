@@ -82,8 +82,5 @@ auth_render_header('Preferences', 'preferences');
     <p class="ss-foot"><a href="profile.php">Back to profile</a></p>
   </form>
 </section>
-<script>
-  document.addEventListener('DOMContentLoaded', () => StudySpotAuth.bindPreferencesForm());
-</script>
 <?php
 auth_render_footer();

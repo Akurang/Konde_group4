@@ -80,8 +80,5 @@ auth_render_header('Profile', 'profile');
     <?php endif; ?>
   </div>
 </section>
-<script>
-  document.addEventListener('DOMContentLoaded', () => StudySpotAuth.bindProfileForm());
-</script>
 <?php
 auth_render_footer();

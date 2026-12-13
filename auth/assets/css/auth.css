@@ -1,19 +1,21 @@
 /* =====================================================================
    StudySpot - Auth module styles (Person 1)
-   Colour tokens aligned with check-in / reviews Figma draft variables.
+   Split-screen login/signup matches the Figma gateway design.
    ===================================================================== */
 :root {
   --ss-primary: #a8363d;
   --ss-primary-dark: #8c2b31;
   --ss-primary-soft: #f6e7e7;
-  --ss-bg: #f6f5f2;
+  --ss-sand: #efe6d2;
+  --ss-sand-deep: #e7dcc4;
+  --ss-bg: #ffffff;
   --ss-surface: #ffffff;
   --ss-text: #1d1d1f;
   --ss-muted: #6b6b70;
   --ss-border: #e4e1da;
   --ss-success: #2f7a4b;
   --ss-danger: #9b2c2c;
-  --ss-radius: 12px;
+  --ss-radius: 14px;
   --ss-font: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
@@ -22,16 +24,40 @@
 body.ss-page {
   margin: 0;
   font-family: var(--ss-font);
-  background:
-    radial-gradient(ellipse at top left, rgba(168, 54, 61, 0.08), transparent 45%),
-    radial-gradient(ellipse at bottom right, rgba(239, 230, 210, 0.7), transparent 40%),
-    var(--ss-bg);
+  background: var(--ss-bg);
   color: var(--ss-text);
   font-size: 15px;
   line-height: 1.5;
   min-height: 100vh;
 }
 
+/* ---------- brand mark ---------- */
+.ss-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--ss-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ss-brand-mark::before {
+  content: "";
+  width: 14px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 2px;
+}
+
+.ss-brand-text {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ss-text);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- authenticated top bar ---------- */
 .ss-topbar {
   display: flex;
   align-items: center;
@@ -46,27 +72,7 @@ body.ss-page {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 18px;
-  color: var(--ss-primary);
   text-decoration: none;
-}
-
-.ss-brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--ss-primary);
-  display: grid;
-  place-items: center;
-}
-
-.ss-brand-mark::before {
-  content: "";
-  width: 12px;
-  height: 14px;
-  border: 2px solid #fff;
-  border-radius: 2px;
 }
 
 .ss-nav {
@@ -130,6 +136,185 @@ body.ss-page {
   color: var(--ss-muted);
 }
 
+/* ---------- gateway (login / signup) ---------- */
+body.ss-gateway {
+  background: #fff;
+}
+
+.ss-gateway-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.ss-gateway-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 40px clamp(28px, 6vw, 72px) 56px;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.ss-auth-tabs {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.ss-auth-tab {
+  text-decoration: none;
+  color: var(--ss-muted);
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 10px;
+  border-bottom: 3px solid transparent;
+}
+
+.ss-auth-tab.is-active {
+  color: var(--ss-primary);
+  border-bottom-color: var(--ss-primary);
+  font-weight: 600;
+}
+
+.ss-gateway-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.ss-gateway-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 2.4vw, 2.15rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.ss-gateway-lead {
+  margin: 0 0 28px;
+  color: var(--ss-muted);
+  font-size: 0.98rem;
+}
+
+.ss-gateway-form-fields {
+  gap: 18px;
+}
+
+/* ---------- promo panel ---------- */
+.ss-promo {
+  padding: 28px;
+  display: flex;
+}
+
+.ss-promo-inner {
+  background: var(--ss-sand);
+  border-radius: 28px;
+  padding: clamp(28px, 4vw, 48px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 56px);
+}
+
+.ss-promo-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.ss-promo-eyebrow {
+  margin: 2px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ss-muted);
+  font-weight: 600;
+}
+
+.ss-promo-title {
+  margin: 0 0 18px;
+  font-size: clamp(1.85rem, 2.8vw, 2.55rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+
+.ss-promo-rule {
+  width: 56px;
+  height: 3px;
+  background: var(--ss-primary);
+  border-radius: 2px;
+  margin-bottom: 18px;
+}
+
+.ss-promo-copy {
+  margin: 0 0 32px;
+  color: #4a4a4f;
+  max-width: 34ch;
+  font-size: 1rem;
+}
+
+.ss-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.ss-feature-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px 16px 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  box-shadow: 0 1px 0 rgba(29, 29, 31, 0.04);
+}
+
+.ss-feature-wide {
+  grid-column: 1 / -1;
+}
+
+.ss-feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--ss-primary-soft);
+  color: var(--ss-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ss-feature-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ss-feature-card h3 {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+}
+
+.ss-feature-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ss-muted);
+}
+
+.ss-promo-foot {
+  margin: 28px 0 0;
+  color: var(--ss-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* ---------- forms ---------- */
 .ss-form {
   display: grid;
   gap: 16px;
@@ -152,12 +337,13 @@ body.ss-page {
 
 .ss-field {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ss-field span {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
+  color: var(--ss-text);
 }
 
 .ss-field span em {
@@ -169,12 +355,16 @@ body.ss-page {
 .ss-field input,
 .ss-field select {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--ss-border);
-  border-radius: 8px;
+  padding: 13px 14px;
+  border: 1px solid #d9d6cf;
+  border-radius: 10px;
   font: inherit;
   background: #fff;
   color: var(--ss-text);
+}
+
+.ss-field input::placeholder {
+  color: #9a9893;
 }
 
 .ss-field input:focus,
@@ -186,6 +376,64 @@ body.ss-page {
 .ss-field input:disabled {
   background: #f3f2ef;
   color: var(--ss-muted);
+}
+
+.ss-input-wrap {
+  position: relative;
+}
+
+.ss-input-wrap input {
+  padding-right: 46px;
+}
+
+.ss-eye-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: #8a8780;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.ss-eye-btn:hover {
+  color: var(--ss-text);
+  background: #f3f2ef;
+}
+
+.ss-eye-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ss-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--ss-text);
+  margin-top: 2px;
+}
+
+.ss-terms input {
+  margin-top: 3px;
+  accent-color: var(--ss-primary);
+}
+
+.ss-terms a {
+  color: var(--ss-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ss-terms a:hover {
+  text-decoration: underline;
 }
 
 .ss-checks {
@@ -203,13 +451,18 @@ body.ss-page {
 .ss-btn {
   appearance: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--ss-primary);
   color: #fff;
   font: inherit;
   font-weight: 600;
-  padding: 12px 16px;
+  padding: 14px 16px;
   cursor: pointer;
+}
+
+.ss-btn-block {
+  width: 100%;
+  margin-top: 6px;
 }
 
 .ss-btn:hover {
@@ -227,9 +480,21 @@ body.ss-page {
   color: var(--ss-muted);
 }
 
+.ss-foot-center {
+  text-align: center;
+  margin-top: 8px;
+}
+
 .ss-foot a,
 .ss-summary a {
   color: var(--ss-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ss-foot a:hover,
+.ss-summary a:hover {
+  text-decoration: underline;
 }
 
 .ss-hint {
@@ -241,7 +506,7 @@ body.ss-page {
 .ss-alert {
   padding: 12px 14px;
   border-radius: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
   font-size: 14px;
 }
 
@@ -283,7 +548,41 @@ body.ss-page {
   text-transform: capitalize;
 }
 
+@media (max-width: 960px) {
+  .ss-gateway-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-promo {
+    order: -1;
+    padding: 16px 16px 0;
+  }
+
+  .ss-promo-inner {
+    min-height: auto;
+    border-radius: 20px;
+    padding: 24px;
+  }
+
+  .ss-promo-title {
+    max-width: none;
+  }
+
+  .ss-gateway-form {
+    padding: 28px 20px 48px;
+    max-width: 520px;
+  }
+}
+
 @media (max-width: 560px) {
+  .ss-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-feature-wide {
+    grid-column: auto;
+  }
+
   .ss-card {
     padding: 22px 18px 26px;
   }

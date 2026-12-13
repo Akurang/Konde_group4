@@ -30,7 +30,6 @@
       }
       data[key] = typeof value === 'string' ? value.trim() : value;
     }
-    // Unchecked checkboxes are missing from FormData — set false explicitly.
     form.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
       if (!(cb.name in data)) data[cb.name] = false;
     });
@@ -64,6 +63,25 @@
     if (btn) btn.disabled = !!busy;
   }
 
+  function bindPasswordToggles() {
+    document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-toggle-password');
+        const input = document.getElementById(id);
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        const openIcon = btn.querySelector('.ss-eye-open');
+        const shutIcon = btn.querySelector('.ss-eye-shut');
+        if (openIcon && shutIcon) {
+          openIcon.hidden = show;
+          shutIcon.hidden = !show;
+        }
+      });
+    });
+  }
+
   function bindSignupForm() {
     const form = document.getElementById('signup-form');
     if (!form) return;
@@ -73,8 +91,8 @@
       clearAlert();
 
       const body = formToObject(form);
-      if (!body.student_id || !body.full_name || !body.password) {
-        showAlert('Please fill in student ID, full name, and password.');
+      if (!body.full_name || !body.student_id || !body.password) {
+        showAlert('Please fill in full name, student ID, and password.');
         return;
       }
       if (body.password.length < 8) {
@@ -85,7 +103,12 @@
         showAlert('Passwords do not match.');
         return;
       }
+      if (!body.agree_terms) {
+        showAlert('Please agree to the Terms and Conditions and Privacy Policy.');
+        return;
+      }
       delete body.password_confirm;
+      delete body.agree_terms;
 
       setBusy(form, true);
       try {
@@ -164,7 +187,22 @@
     });
   }
 
+  function init() {
+    bindPasswordToggles();
+    bindSignupForm();
+    bindLoginForm();
+    bindProfileForm();
+    bindPreferencesForm();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
   window.StudySpotAuth = {
+    bindPasswordToggles,
     bindSignupForm,
     bindLoginForm,
     bindProfileForm,
