@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room check-in – StudySpot</title>
+  <link rel="stylesheet" href="../assets/css/checkin.css">
+</head>
+<body class="ss-page">
+  <header class="ss-topbar">
+    <a class="ss-brand" href="my-checkins.html"><span class="ss-brand-mark" aria-hidden="true"></span>StudySpot</a>
+    <nav class="ss-nav" aria-label="Main">
+      <a href="check-in.html">Check in</a>
+      <a href="my-checkins.html">My check-ins</a>
+    </nav>
+  </header>
+
+  <!--
+    DEMO PAGE. The real Room details page belongs to Person 2.
+    It shows how the check-in card plugs into that page: Person 2 only
+    needs the <div data-checkin-room ...> line and the two <script> tags.
+  -->
+  <main class="ss-main" style="max-width: 460px">
+    <p class="ss-eyebrow">Room details (demo)</p>
+    <h1 class="ss-title" id="room-title">Room</h1>
+    <p class="ss-subtitle">The rest of this page (photos, conditions, reviews) comes from the other modules.</p>
+    <div id="checkin-slot"></div>
+  </main>
+
+  <script src="../assets/js/checkin-common.js"></script>
+  <script>
+    (function () {
+      var id = parseInt(new URLSearchParams(location.search).get('room_id'), 10) || 1;
+      var slot = document.getElementById('checkin-slot');
+      slot.setAttribute('data-checkin-room', '');
+      slot.setAttribute('data-room-id', String(id));
+      StudySpotCheckin.api('status.php?room_id=' + id)
+        .then(function (d) { document.getElementById('room-title').textContent = d.room.name; })
+        .catch(function () {});
+    })();
+  </script>
+  <script src="../assets/js/checkin-widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room reviews – StudySpot</title>
+  <link rel="stylesheet" href="../assets/css/reviews.css">
+</head>
+<body class="ss-page">
+  <!--
+    DEMO PAGE. The real Room details page belongs to Person 2.
+    It shows how the reviews card plugs into that page: Person 2 only
+    needs the <div data-room-reviews ...> line and the two <script> tags.
+  -->
+  <header class="ss-topbar">
+    <a class="ss-brand" href="recommendations.html"><span class="ss-brand-mark" aria-hidden="true"></span>StudySpot</a>
+    <nav class="ss-nav" aria-label="Main">
+      <a href="recommendations.html">Recommended</a>
+      <a href="my-reviews.html">My reviews</a>
+    </nav>
+  </header>
+
+  <main class="ss-main" style="max-width: 760px">
+    <a class="ss-back" href="recommendations.html">← Back to recommendations</a>
+    <p class="ss-eyebrow">Room details (demo)</p>
+    <h1 class="ss-title" id="room-title">Room</h1>
+    <p class="ss-subtitle">The rest of this page (photos, occupancy, conditions) comes from the other modules.</p>
+
+    <section id="reviews-slot"></section>
+  </main>
+
+  <script src="../assets/js/reviews-common.js"></script>
+  <script>
+    // Read ?room_id= from the address bar and drop the reviews card in.
+    (function () {
+      var id = parseInt(new URLSearchParams(location.search).get('room_id'), 10) || 1;
+      var slot = document.getElementById('reviews-slot');
+      slot.setAttribute('data-room-reviews', '');
+      slot.setAttribute('data-room-id', String(id));
+      StudySpotReviews.api('reviews.php?room_id=' + id + '&limit=1')
+        .then(function (d) { document.getElementById('room-title').textContent = d.room.name; })
+        .catch(function () {});
+    })();
+  </script>
+  <script src="../assets/js/room-reviews-widget.js"></script>
+</body>
+</html>

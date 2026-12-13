@@ -1,0 +1,9 @@
+-- =====================================================================
+-- OBSOLETE — Do not run this file in the integrated app.
+--
+-- Shared `users` and `rooms` tables are defined in:
+--   sql/01_users.sql
+--   sql/02_rooms_bookings.sql
+--
+-- Kept only so older solo-dev docs still find this path.
+-- =====================================================================

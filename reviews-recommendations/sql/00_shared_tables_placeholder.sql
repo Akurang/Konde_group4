@@ -1,0 +1,6 @@
+-- =====================================================================
+-- OBSOLETE — Do not run this file in the integrated app.
+--
+-- Shared tables are defined in the root sql/ folder (01–06).
+-- Kept only so older solo-dev docs still find this path.
+-- =====================================================================
