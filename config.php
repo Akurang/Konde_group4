@@ -1,4 +1,5 @@
 <?php
+define('DEBUG', true);   // set to false when the site goes live
 date_default_timezone_set('Africa/Accra');
 session_start();
 
