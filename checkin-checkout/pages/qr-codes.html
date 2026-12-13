@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room QR codes – StudySpot</title>
+  <link rel="stylesheet" href="../assets/css/checkin.css">
+</head>
+<body class="ss-page">
+  <header class="ss-topbar">
+    <a class="ss-brand" href="my-checkins.html"><span class="ss-brand-mark" aria-hidden="true"></span>StudySpot</a>
+    <nav class="ss-nav" aria-label="Main">
+      <a href="check-in.html">Check in</a>
+      <a href="my-checkins.html">My check-ins</a>
+    </nav>
+  </header>
+
+  <main class="ss-main">
+    <p class="ss-eyebrow">Staff only</p>
+    <h1 class="ss-title">Room QR codes</h1>
+    <p class="ss-subtitle ss-no-print">Print this page and stick each card by its room’s door. Scanning a code opens the check-in page for that room.</p>
+    <button type="button" class="ss-btn ss-no-print" onclick="window.print()" style="margin-bottom:20px">Print QR codes</button>
+    <div id="qr-grid" class="ss-qr-grid">Loading…</div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../assets/js/checkin-common.js"></script>
+  <script src="../assets/js/qr-codes.js"></script>
+</body>
+</html>
