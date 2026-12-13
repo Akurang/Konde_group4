@@ -21,8 +21,7 @@ return [
     // table) may review it. Set to false while check-in isn't built yet.
     'require_checkin_to_review' => getenv('STUDYSPOT_REQUIRE_CHECKIN') !== '0',
 
-    // Until Person 1's login exists, pretend this user is logged in.
-    // MUST be null (unset) in the final, integrated app.
+    // Integrated app: real Person 1 sessions only (no fake user).
     'dev_user_id' => getenv('STUDYSPOT_DEV_USER_ID') !== false
         ? (int) getenv('STUDYSPOT_DEV_USER_ID')
         : null,

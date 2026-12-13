@@ -29,13 +29,10 @@ return [
     // never more than this many metres (stops a vague fix from counting).
     'max_location_slack_m' => 50,
 
-    // The printable QR-code sheet lists every room's secret token, so only
-    // admins may open it. Person 1 should set $_SESSION['is_admin'] = true
-    // for admin accounts. During development this lets anyone see it.
-    'dev_allow_code_sheet' => getenv('STUDYSPOT_DEV_CODE_SHEET') !== '0',
+    // QR code sheet: admins only unless explicitly enabled for local debugging.
+    'dev_allow_code_sheet' => getenv('STUDYSPOT_DEV_CODE_SHEET') === '1',
 
-    // Until Person 1's login exists, pretend this user is logged in.
-    // MUST be null (unset) in the final, integrated app.
+    // Integrated app: real Person 1 sessions only (no fake user).
     'dev_user_id' => getenv('STUDYSPOT_DEV_USER_ID') !== false
         ? (int) getenv('STUDYSPOT_DEV_USER_ID')
         : null,

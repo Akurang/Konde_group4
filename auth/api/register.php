@@ -19,5 +19,5 @@ if (!$result['ok']) {
 json_response([
     'user'         => $result['user'],
     'preferences'  => auth_get_preferences((int) $result['user']['id']),
-    'redirect'     => 'profile.php',
+    'redirect'     => '/Konde_group4/index.php',
 ]);

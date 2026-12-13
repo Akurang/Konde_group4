@@ -3,66 +3,58 @@
  * config/module_config.php
  * Room Conditions & Energy Monitoring Module (StudySpot, Member 4)
  *
- * The ONLY file you edit to point this module at the team's database and
- * at the other members' table/column names.
+ * Integration settings aligned with Person 1 auth + shared rooms.id contract.
  */
 return [
 
-    // ---- Database connection (use the team's shared credentials) --------
     'db' => [
-        'host'    => '127.0.0.1',
-        'port'    => 3306,
-        'name'    => 'studyspot',   // XAMPP default user below has no password
-        'user'    => 'root',
-        'pass'    => '',
+        'host'    => getenv('STUDYSPOT_DB_HOST') ?: '127.0.0.1',
+        'port'    => (int) (getenv('STUDYSPOT_DB_PORT') ?: 3306),
+        'name'    => getenv('STUDYSPOT_DB_NAME') ?: 'studyspot',
+        'user'    => getenv('STUDYSPOT_DB_USER') ?: 'root',
+        'pass'    => getenv('STUDYSPOT_DB_PASS') !== false ? getenv('STUDYSPOT_DB_PASS') : '',
         'charset' => 'utf8mb4',
     ],
 
-    // Show detailed errors in API responses. Set to false in production.
-    'debug' => true,
+    'debug' => getenv('STUDYSPOT_RC_DEBUG') === '1',
 
-    // Layout: true = standalone sidebar/header (solo dev).
-    // Set false when the main app already provides its own header/sidebar.
+    // Main app provides the shared top nav via index / rooms pages.
     'show_chrome'  => true,
-    'app_home_url' => '/studyspot/',            // "Back to StudySpot" link
-    'login_url'    => '/studyspot/login.php',   // where logged-out users go
+    'app_home_url' => getenv('STUDYSPOT_APP_BASE') ?: '/Konde_group4/',
+    'login_url'    => (getenv('STUDYSPOT_APP_BASE') ?: '/Konde_group4') . '/auth/pages/login.php',
 
-    // ---- Where other members' data lives (used ONLY by integration/*) ---
     'integration' => [
         'rooms' => [
-            'table'  => 'rooms',
-            'id'     => 'room_id',
-            'name'   => 'room_name',
+            'table'    => 'rooms',
+            'id'       => 'id',
+            'name'     => 'name',
             'building' => 'building',
-            'floor'  => 'floor',
+            'floor'    => 'floor',
             'capacity' => 'capacity',
         ],
         'users' => [
             'table' => 'users',
-            'id'    => 'user_id',
+            'id'    => 'id',
             'name'  => 'full_name',
         ],
         'checkins' => [
             'table'     => 'checkins',
             'room_id'   => 'room_id',
             'user_id'   => 'user_id',
-            'check_out' => 'check_out_time',   // NULL = still checked in
+            'check_out' => 'checked_out_at',
         ],
-        // Session keys set by the authentication module
         'session' => [
             'user_id' => 'user_id',
             'role'    => 'role',
         ],
     ],
 
-    // Which roles may change conditions, devices and AC settings
     'manager_roles' => ['staff', 'admin'],
     'admin_roles'   => ['admin'],
 
-    // Standalone testing only: when true and no session exists, act as this
-    // user. MUST be false when merged into the main app.
+    // Real Person 1 sessions only in the integrated app.
     'dev_fake_login' => [
-        'enabled' => true,
+        'enabled' => false,
         'user_id' => 1,
         'role'    => 'admin',
     ],

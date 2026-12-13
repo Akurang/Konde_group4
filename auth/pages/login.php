@@ -5,13 +5,13 @@ require __DIR__ . '/../includes/bootstrap.php';
 require __DIR__ . '/../includes/layout.php';
 
 if (current_user_id() !== null) {
-    header('Location: profile.php');
+    header('Location: /Konde_group4/index.php');
     exit;
 }
 
-$next = (string) ($_GET['next'] ?? 'profile.php');
+$next = (string) ($_GET['next'] ?? '/Konde_group4/index.php');
 if ($next === '' || str_contains($next, '://') || str_starts_with($next, '//')) {
-    $next = 'profile.php';
+    $next = '/Konde_group4/index.php';
 }
 
 auth_render_gateway_start('Log In', 'login');

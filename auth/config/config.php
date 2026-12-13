@@ -20,5 +20,5 @@ return [
     'min_password_length' => 8,
 
     // Where to send the user after a successful login when no ?next= is given.
-    'default_after_login' => 'profile.php',
+    'default_after_login' => '/Konde_group4/index.php',
 ];

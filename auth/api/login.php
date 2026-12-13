@@ -16,10 +16,10 @@ if (!$result['ok']) {
     json_error($result['error'] ?? 'Login failed.', 401);
 }
 
-$next = (string) ($body['next'] ?? app_config()['default_after_login'] ?? 'profile.php');
-// Only allow relative redirects inside this module (no open redirects).
+$next = (string) ($body['next'] ?? app_config()['default_after_login'] ?? '/Konde_group4/index.php');
+// Allow same-app relative paths or absolute paths under this host (no open redirects).
 if ($next === '' || str_contains($next, '://') || str_starts_with($next, '//')) {
-    $next = 'profile.php';
+    $next = '/Konde_group4/index.php';
 }
 
 json_response([

@@ -1,0 +1,160 @@
+/* Shared StudySpot shell (integration) */
+:root {
+  --ss-primary: #a8363d;
+  --ss-primary-dark: #8c2b31;
+  --ss-primary-soft: #f6e7e7;
+  --ss-bg: #f6f5f2;
+  --ss-surface: #ffffff;
+  --ss-text: #1d1d1f;
+  --ss-muted: #6b6b70;
+  --ss-border: #e4e1da;
+  --ss-radius: 12px;
+  --ss-font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body.ss-app {
+  margin: 0;
+  font-family: var(--ss-font);
+  background:
+    radial-gradient(ellipse at top left, rgba(168, 54, 61, 0.07), transparent 42%),
+    var(--ss-bg);
+  color: var(--ss-text);
+  min-height: 100vh;
+}
+
+.ss-app-topbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: var(--ss-surface);
+  border-bottom: 1px solid var(--ss-border);
+}
+
+.ss-app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ss-primary);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.ss-app-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--ss-primary);
+  display: grid;
+  place-items: center;
+}
+
+.ss-app-mark::before {
+  content: "";
+  width: 12px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 2px;
+}
+
+.ss-app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  flex: 1;
+}
+
+.ss-app-nav a {
+  color: var(--ss-text);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.ss-app-nav a[aria-current="page"] {
+  color: var(--ss-primary);
+  border-color: var(--ss-primary);
+}
+
+.ss-app-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.ss-app-user a {
+  color: var(--ss-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ss-app-chip {
+  background: var(--ss-primary-soft);
+  color: var(--ss-muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.ss-app-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.ss-app-hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  letter-spacing: -0.03em;
+}
+
+.ss-app-hero p {
+  margin: 0 0 28px;
+  color: var(--ss-muted);
+  max-width: 42ch;
+}
+
+.ss-app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.ss-app-tile {
+  display: block;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  padding: 18px 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s ease, transform .15s ease;
+}
+
+.ss-app-tile:hover {
+  border-color: var(--ss-primary);
+  transform: translateY(-2px);
+}
+
+.ss-app-tile h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--ss-primary-dark);
+}
+
+.ss-app-tile p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ss-muted);
+}
+
+@media (max-width: 640px) {
+  .ss-app-topbar { padding: 12px 14px; }
+  .ss-app-nav { gap: 10px; }
+}

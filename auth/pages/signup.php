@@ -5,7 +5,7 @@ require __DIR__ . '/../includes/bootstrap.php';
 require __DIR__ . '/../includes/layout.php';
 
 if (current_user_id() !== null) {
-    header('Location: profile.php');
+    header('Location: /Konde_group4/index.php');
     exit;
 }
 

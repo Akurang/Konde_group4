@@ -30,7 +30,7 @@ INSERT IGNORE INTO rc_device_types (name, power_watts) VALUES
 
 -- One conditions row and one AC row for every room that already exists.
 -- (Rooms added later are auto-initialised by the PHP adapter.)
-INSERT IGNORE INTO rc_room_conditions (room_id) SELECT room_id FROM rooms;
+INSERT IGNORE INTO rc_room_conditions (room_id) SELECT id FROM rooms;
 INSERT IGNORE INTO rc_ac_settings (room_id, rated_power_kw)
-  SELECT room_id, CAST((SELECT setting_value FROM rc_settings WHERE setting_key='default_ac_rated_kw') AS DECIMAL(5,2))
+  SELECT id, CAST((SELECT setting_value FROM rc_settings WHERE setting_key='default_ac_rated_kw') AS DECIMAL(5,2))
   FROM rooms;
